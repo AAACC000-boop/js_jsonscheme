@@ -1,0 +1,21 @@
+export enum ErrorCode {
+  SUCCESS = 0,
+  BAD_REQUEST = 40000,
+  UNAUTHORIZED = 40100,
+  FORBIDDEN = 40300,
+  NOT_FOUND = 40400,
+  USER_NOT_FOUND = 40401,
+  FORM_TEMPLATE_NOT_FOUND = 40402,
+  FORM_RECORD_NOT_FOUND = 40403,
+  VALIDATION_ERROR = 42200,
+  SCHEMA_VALIDATION_ERROR = 42201,
+  SCHEMA_INCOMPATIBLE = 42202,
+  INTERNAL_SERVER_ERROR = 50000,
+}
+
+export interface ApiResponse<T = any> {
+  code: ErrorCode;
+  message: string;
+  data: T;
+  timestamp: string;
+}
